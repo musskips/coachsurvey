@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Созвездие вопросов — интервью для коучей</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--bg1:#14123a;--bg2:#2b1f5c;--fg:#edeaff;--mut:#a9a3d6;--card:rgba(255,255,255,.07);--line:rgba(185,168,255,.28);--acc:#b9a8ff;--gold:#ffd9a0;--ink:#14123a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#f3f0ff;--bg2:#e0d8ff;--fg:#231b4d;--mut:#5d5590;--card:rgba(255,255,255,.7);--line:rgba(107,79,224,.25);--acc:#6b4fe0;--gold:#c98a1b;--ink:#fff}}
+:root[data-theme="light"]{--bg1:#f3f0ff;--bg2:#e0d8ff;--fg:#231b4d;--mut:#5d5590;--card:rgba(255,255,255,.7);--line:rgba(107,79,224,.25);--acc:#6b4fe0;--gold:#c98a1b;--ink:#fff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font:400 17px/1.5 Onest,system-ui,sans-serif;color:var(--fg);background:var(--bg1) radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg1) 70%);background-attachment:fixed;overflow-x:hidden}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.08;transform:scale(.6)}}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:20px 20px 40px}
+h1{font:600 clamp(26px,6vw,38px)/1.15 Lora,Georgia,serif;margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 14px}
+#const{width:100%;height:auto;display:block;margin:6px 0 4px}
+#const{transition:opacity .5s}
+#const .f{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
+#const .l{stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s}
+#const .l.on{stroke-dashoffset:0}
+#const circle{fill:var(--line);transition:fill .5s}
+#const circle.on{fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))}
+#const circle.now{fill:var(--acc);animation:pu 1.6s infinite}
+@keyframes pu{50%{r:7}}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;backdrop-filter:blur(8px);animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.card h2{font:500 clamp(21px,4.6vw,27px)/1.3 Lora,Georgia,serif;margin:0 0 6px}
+.hint{color:var(--mut);margin:0 0 18px;font-size:15px}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--fg);background:rgba(127,120,200,.12);border:1px solid var(--line);border-radius:14px;padding:13px 14px;resize:vertical;min-height:56px}
+textarea{min-height:110px}
+textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:transform .15s,background .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chip.sel{background:var(--acc);color:var(--ink);border-color:var(--acc);font-weight:600}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
+.btn{font:600 16px Onest,sans-serif;border:0;border-radius:14px;padding:13px 24px;cursor:pointer;background:var(--gold);color:#14123a}
+.btn.ghost{background:transparent;color:var(--mut);font-weight:500;padding-left:6px;padding-right:6px}
+.btn:active{transform:scale(.97)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 18px);transform:translate(-50%,-140%);z-index:5;background:var(--gold);color:#14123a;border-radius:16px;padding:12px 20px;font-weight:600;max-width:90vw;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.toast.show{transform:translate(-50%,0)}
+.spark{position:fixed;left:50%;top:40%;width:8px;height:8px;border-radius:50%;background:var(--gold);z-index:4;pointer-events:none;animation:sp 1.1s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.sum{white-space:pre-wrap;font-size:15px;background:rgba(127,120,200,.12);border-radius:14px;padding:14px;max-height:300px;overflow:auto;border:1px solid var(--line)}
+.pc{position:relative;overflow:hidden;border-radius:20px;margin-bottom:20px;min-height:330px;background:radial-gradient(90% 90% at 50% 20%,#3b2a7a,#14123a);color:#edeaff;display:flex;align-items:flex-end;animation:in .6s}
+.pc svg{position:absolute;inset:0 0 auto 0;width:100%;height:62%}
+.pc line{stroke:#ffd9a0;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pc circle{fill:#ffd9a0;filter:drop-shadow(0 0 6px #ffd9a0);animation:tw2 3s ease-in-out infinite}
+@keyframes tw2{50%{opacity:.45}}
+.pt{position:relative;padding:22px;background:linear-gradient(transparent,rgba(20,18,58,.92) 45%);width:100%;animation:fi 2s 1.2s both}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+.pt small{color:#ffd9a0;font-size:14px}
+.pt p{font:500 clamp(17px,4vw,21px)/1.45 Lora,Georgia,serif;margin:6px 0 0}
+.shoot{position:absolute;top:10%;left:-20%;width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);animation:sh 4.5s 1.5s infinite}
+@keyframes sh{0%{transform:translate(0,0) rotate(25deg);opacity:1}30%,100%{transform:translate(900px,420px) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pc line,#const .l.on{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main>
+<h1>Созвездие вопросов</h1>
+<p class="sub">25 вопросов, около 12 минут. Каждый ответ зажигает звезду выбранного созвездия. Ответы увидит только автор опроса, он использует их для анализа. Правильных ответов нет, пиши как есть.</p>
+<svg id="const" viewBox="0 0 600 140" aria-hidden="true"></svg>
+<div class="meta"><span id="cnt"></span><span id="sec"></span></div>
+<div id="stage"></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var Q=[
+{k:"star",t:"single",q:"Выбери любимое созвездие",h:"Знаки зодиака и самые известные созвездия. Выбранное станет твоим прогрессом: каждый ответ зажигает звезду.",o:["Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы","Большая Медведица","Малая Медведица","Орион","Кассиопея","Лебедь","Лира","Южный Крест"],s:"Для начала"},
+{k:"who",t:"text",q:"Как тебя зовут и чем ты занимаешься?",h:"Пара предложений, как рассказала бы новому клиенту.",s:"Знакомство"},
+{k:"niche",t:"multi",q:"В какой нише ты работаешь?",h:"Можно выбрать несколько.",o:["Личностное развитие","Карьера","Отношения","Деньги и бизнес","Здоровье и энергия","Нумерология и эзотерика","Другое"],s:"Знакомство"},
+{k:"exp",t:"single",q:"Сколько лет ты практикуешь?",h:"Считай с первого платного клиента.",o:["Меньше года","1–3 года","3–7 лет","Больше 7 лет"],s:"Знакомство"},
+{k:"format",t:"single",q:"В каком формате ты работаешь чаще всего?",h:"Выбери основной.",o:["Индивидуально","Группы","Курсы и программы","Всё вместе"],s:"Знакомство"},
+{k:"clients",t:"single",q:"Сколько клиентов у тебя в месяц?",h:"Примерно, без точности.",o:["Пока ищу первых","1–5","6–15","16–40","40+"],s:"Знакомство"},
+{k:"source",t:"multi",q:"Откуда к тебе приходят клиенты?",h:"Выбери все рабочие источники.",o:["Рекомендации","Соцсети","Сообщество","Реклама","Вебинары и эфиры","Партнёры"],s:"Клиенты и каналы"},
+{k:"channels",t:"multi",q:"Где ты общаешься с клиентами?",h:"Выбери все, что используешь.",o:["Telegram","WhatsApp","Instagram","Zoom / Meet","Email","Личные встречи"],s:"Клиенты и каналы"},
+{k:"tools",t:"multi",q:"Чем ты ведёшь клиентов сейчас?",h:"Заявки, записи, заметки, оплаты.",o:["CRM","Excel / таблицы","Блокнот и ручка","Выбираю подходящее","Держу в памяти","Настроены боты"],s:"Клиенты и каналы"},
+{k:"admin",t:"single",q:"Сколько часов в неделю уходит на всё, кроме самих сессий?",h:"Переписки, запись, напоминания, контент, оплаты.",o:["До 5 часов","5–10 часов","10–20 часов","Больше 20"],s:"Рутина"},
+{k:"manual",t:"text",q:"Что ты делаешь руками каждую неделю, и уже надоело?",h:"Напоминания, заметки после сессий, ответы на одни и те же вопросы...",s:"Рутина"},
+{k:"lost",t:"text",q:"Вспомни последний раз, когда потерял(а) клиента или заявку по дороге. Что случилось?",h:"Не ответил вовремя, не дошёл до оплаты, пропал после первой сессии.",s:"Рутина"},
+{k:"faq",t:"text",q:"Какой вопрос клиенты задают тебе снова и снова?",h:"Тот, на который ты уже отвечаешь на автомате.",s:"Рутина"},
+{k:"block",t:"multi",q:"Что мешает тебе расти сейчас?",h:"Выбери главное.",o:["Нет времени","Мало заявок","Нет системы и порядка","Сложно продавать","Не хватает технических навыков","Нет команды"],s:"Рутина"},
+{k:"routine",t:"single",q:"Чувствуешь ли ты, что с ИИ можно избавиться от части рутины?",h:"Просто твоё ощущение, без анализа.",o:["Да, уверен(а)","Скорее да","Не знаю","Скорее нет","Нет"],s:"Мысли об ИИ"},
+{k:"ai",t:"single",q:"Как ты относишься к ИИ в работе?",h:"Честно, даже если скептически.",o:["Использую каждый день","Пробовал(а) пару раз","Интересно, но страшно","Не верю в это"],s:"Мысли об ИИ"},
+{k:"fear",t:"text",q:"Чего ты боишься, когда думаешь про бота или ИИ-помощника для клиентов?",h:"Ошибки, потеря личного тона, цена, что клиенты обидятся.",s:"Мысли об ИИ"},
+{k:"keep",t:"text",q:"Какую часть работы ты не отдашь никому, даже ИИ?",h:"То, что должно остаться только твоим.",s:"Мысли об ИИ"},
+{k:"guide",t:"single",q:"Согласился(ась) бы ты на проводника в мир ИИ?",h:"Человек, который покажет, настроит и будет рядом, пока ты не освоишься.",o:["Да, мне такой нужен","Да, если условия мягкие на старте","Хочу попробовать сам(а)","Нет, не нужен"],s:"Мысли об ИИ"},
+{k:"want",t:"multi",q:"Что бы ты хотел(а) иметь для своей практики?",h:"Выбери всё, что откликается.",o:["Сайт","Telegram-бот","Мобильное приложение","Личный кабинет клиента","Автоворонка","Платформа для курсов","База знаний"],s:"Мечты и деньги"},
+{k:"spend",t:"single",q:"Сколько в месяц ты тратишь на сервисы и помощников?",h:"Подписки, ассистент, инструменты, всё вместе.",o:["Ничего","До $50","$50–200","Больше $200"],s:"Мечты и деньги"},
+{k:"pay",t:"single",q:"Как тебе удобнее платить за такие инструменты?",h:"Выбери то, что ближе.",o:["Разово за проект","Подписка в месяц","Процент от результата","Пока не знаю"],s:"Мечты и деньги"},
+{k:"dream",t:"text",q:"Какой должна быть идеальная помощь, чтобы ты сказал(а) «беру»?",h:"Опиши свободно: что делает, как выглядит, сколько стоит.",s:"Мечты и деньги"},
+{k:"magic",t:"text",q:"Если бы одна задача волшебным образом исчезла из твоей недели, какая бы это была?",h:"Первое, что пришло в голову.",s:"Мечты и деньги"},
+{k:"contact",t:"line",q:"Хочешь обсудить это на 20-минутном созвоне? Оставь контакт.",h:"Telegram или email. Можно пропустить.",s:"Мечты и деньги"}
+];
+var P={4:"Первые звёзды горят. Хорошее начало ✨",8:"Треть пути позади. Ты молодец 🌙",12:"Половина! Твои ответы уже очень ценны 💫",16:"Больше половины. Не сбавляй, ты в ударе 🚀",20:"Остался последний отрезок. Почти у цели 💛",23:"Финишная прямая, одна звезда до созвездия ⭐"};
+var i=0,A={},stage=document.getElementById("stage"),cn=document.getElementById("const");
+var ns="http://www.w3.org/2000/svg";
+var sky=document.getElementById("sky");
+for(var s=0;s<36;s++){var d=document.createElement("i");d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.animationDelay=(Math.random()*4)+"s";sky.appendChild(d)}
+function mk(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+var CS={
+"Большая Медведица":{p:[[120,70],[180,42],[240,30],[300,42],[400,30],[405,85],[310,92]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+"Малая Медведица":{p:[[110,40],[175,52],[235,70],[300,80],[310,32],[395,38],[390,92]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+"Орион":{p:[[235,22],[365,26],[275,72],[300,68],[325,64],[240,122],[370,120]],e:[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,1]]},
+"Кассиопея":{p:[[100,40],[190,100],[290,55],[390,105],[490,35]],e:[[0,1],[1,2],[2,3],[3,4]]},
+"Лебедь":{p:[[300,15],[300,65],[300,125],[215,62],[385,70]],e:[[0,1],[1,2],[3,1],[1,4]]},
+"Лев":{p:[[150,105],[160,72],[190,44],[240,32],[268,60],[390,50],[500,85],[400,100]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,4]]},
+"Скорпион":{p:[[175,32],[165,70],[235,58],[290,80],[340,108],[410,122],[470,100],[490,62]],e:[[0,2],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]},
+"Телец":{p:[[240,85],[300,62],[470,25],[340,100],[450,105],[190,55],[195,110]],e:[[0,1],[1,2],[0,3],[3,4],[0,5],[0,6]]},
+"Лира":{p:[[300,20],[270,80],[340,85],[260,125],[330,128]],e:[[0,1],[0,2],[1,2],[1,3],[2,4],[3,4]]},
+"Близнецы":{p:[[200,20],[215,62],[225,100],[195,125],[270,22],[285,64],[310,100],[345,124]],e:[[0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[0,4],[1,5],[2,6]]},
+"Овен":{p:[[150,100],[240,78],[310,56],[340,48],[390,36]],e:[[0,1],[1,2],[2,3],[3,4]]},
+"Рак":{p:[[300,72],[255,28],[350,34],[255,100],[225,125]],e:[[0,1],[0,2],[0,3],[3,4]]},
+"Дева":{p:[[150,115],[225,90],[285,72],[345,38],[420,26],[300,110],[380,95]],e:[[0,1],[1,2],[2,3],[3,4],[2,5],[2,6]]},
+"Весы":{p:[[210,90],[310,30],[400,60],[350,118]],e:[[0,1],[1,2],[2,3],[3,0],[1,3]]},
+"Стрелец":{p:[[215,100],[255,118],[325,115],[365,92],[345,55],[295,38],[250,58],[420,30]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[4,7],[6,2]]},
+"Козерог":{p:[[130,38],[190,80],[270,118],[360,122],[430,90],[480,40]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]]},
+"Водолей":{p:[[150,45],[215,75],[265,40],[330,72],[385,38],[450,72],[330,120]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[3,6]]},
+"Рыбы":{p:[[300,115],[240,88],[185,60],[130,38],[110,80],[370,85],[440,55],[500,35],[520,80]],e:[[0,1],[1,2],[2,3],[3,4],[4,2],[0,5],[5,6],[6,7],[7,8],[8,6]]},
+"Южный Крест":{p:[[300,15],[300,125],[240,70],[360,60],[330,100]],e:[[0,1],[2,3]]}
+};
+var cur="Большая Медведица",ci=[],cl=[];
+function build(name){
+ cur=name;var S=CS[name];cn.style.opacity=0;cn.innerHTML="";ci=[];cl=[];
+ S.e.forEach(function(e){var a=S.p[e[0]],b=S.p[e[1]],at={x1:a[0],y1:a[1],x2:b[0],y2:b[1]};
+  var f=mk("line",at);f.setAttribute("class","f");cn.appendChild(f);
+  var l=mk("line",at);l.setAttribute("class","l");l.setAttribute("pathLength","1");cn.appendChild(l);cl.push([l,e])});
+ S.p.forEach(function(p){var c=mk("circle",{cx:p[0],cy:p[1],r:4});cn.appendChild(c);ci.push(c)});
+ setTimeout(function(){cn.style.opacity=1},40);
+}
+function drawC(){
+ var N=CS[cur].p.length,lit=i>=Q.length?N:Math.ceil(i*N/Q.length);
+ ci.forEach(function(c,k){c.setAttribute("class",k<lit?"on":(k==lit?"now":""));c.setAttribute("r",k<lit?5:4)});
+ cl.forEach(function(x){x[0].setAttribute("class",x[1][0]<lit&&x[1][1]<lit?"l on":"l")});
+}
+build(cur);
+function val(){var q=Q[i];return A[q.k]}
+function render(){
+ var q=Q[i];drawC();
+ document.getElementById("cnt").textContent="Вопрос "+(i+1)+" из "+Q.length;
+ document.getElementById("sec").textContent=q.s;
+ var c=document.createElement("div");c.className="card";
+ c.innerHTML="<h2></h2><p class=\"hint\"></p><div id=\"inp\"></div>";
+ c.querySelector("h2").textContent=q.q;c.querySelector(".hint").textContent=q.h;
+ var box=c.querySelector("#inp"),cur=A[q.k];
+ if(q.t=="text"||q.t=="line"){
+  var el=document.createElement(q.t=="text"?"textarea":"input");if(q.t=="line")el.type="text";
+  el.value=cur||"";el.placeholder=q.t=="text"?"Твой ответ...":"@username или email";
+  el.oninput=function(){A[q.k]=el.value};box.appendChild(el);setTimeout(function(){el.focus({preventScroll:true})},50);
+ }else{
+  var w=document.createElement("div");w.className="chips";
+  q.o.forEach(function(o){
+   var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o;
+   var on=function(){return q.t=="multi"?(A[q.k]||[]).indexOf(o)>-1:A[q.k]==o};
+   if(on())b.classList.add("sel");
+   b.onclick=function(){
+    if(q.t=="multi"){var a=A[q.k]||[];var x=a.indexOf(o);if(x>-1)a.splice(x,1);else a.push(o);A[q.k]=a;b.classList.toggle("sel")}
+    else{A[q.k]=o;w.querySelectorAll(".chip").forEach(function(z){z.classList.remove("sel")});b.classList.add("sel");if(q.k=="star"){build(o);drawC()}}
+   };w.appendChild(b)});
+  box.appendChild(w);
+ }
+ var nav=document.createElement("div");nav.className="nav";
+ nav.innerHTML="<button class=\"btn ghost\" type=\"button\" id=\"bk\"></button><button class=\"btn\" type=\"button\" id=\"nx\"></button>";
+ nav.querySelector("#bk").textContent=i?"Назад":"";nav.querySelector("#bk").style.visibility=i?"visible":"hidden";
+ nav.querySelector("#nx").textContent=i==Q.length-1?"Зажечь последнюю звезду":"Дальше";
+ nav.querySelector("#bk").onclick=function(){i--;render()};
+ nav.querySelector("#nx").onclick=next;
+ c.appendChild(nav);stage.innerHTML="";stage.appendChild(c);
+}
+function burst(){for(var n=0;n<18;n++){var s=document.createElement("span");s.className="spark";var a=Math.random()*6.28,r=60+Math.random()*130;s.style.setProperty("--x",Math.cos(a)*r+"px");s.style.setProperty("--y",Math.sin(a)*r+"px");document.body.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),1200)}}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("show");burst();setTimeout(function(){e.classList.remove("show")},2600)}
+function next(){var done=i;i++;if(P[done])toast(P[done]);if(i>=Q.length){finish();return}render()}
+function summary(){
+ var out="Интервью для коуча\n";
+ Q.forEach(function(q){var v=A[q.k];if(v&&v.length)out+="\n"+q.q+"\n— "+(Array.isArray(v)?v.join(", "):v)+"\n"});
+ return out}
+function finish(){
+ i=Q.length;drawC();
+ document.getElementById("cnt").textContent="Созвездие «"+cur+"» собрано";document.getElementById("sec").textContent=Q.length+" из "+Q.length;
+ burst();setTimeout(burst,500);
+ var c=document.createElement("div");c.className="card";
+ c.innerHTML="<div id=\"pc\"></div><h2>Готово, созвездие собрано! 🌟</h2><p class=\"hint\" id=\"st\">Отправляю ответы...</p><div class=\"sum\" id=\"sm\"></div><div class=\"nav\"><button class=\"btn ghost\" type=\"button\" id=\"ed\">Исправить ответы</button><button class=\"btn\" type=\"button\" id=\"cp\">Скопировать ответы</button></div>";
+ c.querySelector("#sm").textContent=summary();
+ c.querySelector("#ed").onclick=function(){i=0;render()};
+ c.querySelector("#cp").onclick=function(){
+  var t=summary(),b=this;
+  var ok=function(){b.textContent="Скопировано ✓"};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+  function fb(){var r=document.createRange();r.selectNodeContents(c.querySelector("#sm"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){b.textContent="Выделено, нажми Копировать"}}
+ };
+ stage.innerHTML="";stage.appendChild(c);post(c.querySelector("#pc"));send(c.querySelector("#st"));
+}
+var WISH=["Пусть твоё созвездие напоминает: ты светишь другим не потому, что обязан(а), а потому, что можешь. Береги свой свет и своё время.","Пусть рутину заберут помощники, а тебе останутся люди, разговоры и те моменты, ради которых ты выбрал(а) эту работу.","Пусть новые идеи приходят легко, а смелые шаги окупаются. Ты уже прошёл(а) больше, чем кажется.","Пусть каждый клиент уходит с ощущением, что его увидели, а ты заканчиваешь день с ощущением, что всё не зря."];
+function post(el){
+ var S=CS[cur],w=WISH[Object.keys(CS).indexOf(cur)%WISH.length];
+ var h='<svg viewBox="0 0 600 140" preserveAspectRatio="xMidYMid meet">';
+ S.e.forEach(function(e,n){var a=S.p[e[0]],b=S.p[e[1]];h+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" pathLength="1" style="animation-delay:'+(.4+n*.25)+'s"/>'});
+ S.p.forEach(function(p,n){h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" style="animation-delay:'+(n*.2)+'s"/>'});
+ h+='</svg>';
+ el.className="pc";
+ el.innerHTML='<div class="shoot"></div>'+h+'<div class="pt"><small></small><p></p></div>';
+ el.querySelector("small").textContent="Созвездие «"+cur+"»";
+ el.querySelector("p").textContent=w;
+}
+var ENDPOINT="https://script.google.com/macros/s/AKfycbwhFVkoBW1agpLjZV7CfuZPrQOfP86aoZEWa-DXFJsn1jthQHZ6k0SscwwXpA4BnfhA/exec",sent=false;
+function send(el){
+ var bad=function(){el.textContent="Не получилось отправить автоматически. Нажми «Скопировать ответы» и пришли их автору опроса."};
+ if(sent){el.textContent="Ответы отправлены автору опроса. Спасибо тебе! 💛";return}
+ if(ENDPOINT.indexOf("https://")!==0){bad();return}
+ fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({star:cur,answers:A})})
+ .then(function(){sent=true;el.textContent="Ответы отправлены автору опроса. Спасибо тебе! 💛"},bad);
+}
+render();
+</script>
+</body>
+</html>
