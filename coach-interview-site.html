@@ -70,7 +70,7 @@ textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
 <div class="sky" id="sky" aria-hidden="true"></div>
 <main>
 <h1>Созвездие вопросов</h1>
-<p class="sub">25 вопросов, около 12 минут. Каждый ответ зажигает звезду выбранного созвездия. Ответы увидит только автор опроса, он использует их для анализа. Правильных ответов нет, пиши как есть.</p>
+<p class="sub">10 основных вопросов, около 5 минут, и ещё 19 по желанию. Каждый ответ зажигает звезду выбранного созвездия. Ответы увидит только автор опроса, он использует их для анализа. Правильных ответов нет, пиши как есть.</p>
 <svg id="const" viewBox="0 0 600 140" aria-hidden="true"></svg>
 <div class="meta"><span id="cnt"></span><span id="sec"></span></div>
 <div id="stage"></div>
@@ -81,31 +81,38 @@ var Q=[
 {k:"star",t:"single",q:"Выбери любимое созвездие",h:"Знаки зодиака и самые известные созвездия. Выбранное станет твоим прогрессом: каждый ответ зажигает звезду.",o:["Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы","Большая Медведица","Малая Медведица","Орион","Кассиопея","Лебедь","Лира","Южный Крест"],s:"Для начала"},
 {k:"who",t:"text",q:"Как тебя зовут и чем ты занимаешься?",h:"Пара предложений, как рассказала бы новому клиенту.",s:"Знакомство"},
 {k:"niche",t:"multi",q:"В какой нише ты работаешь?",h:"Можно выбрать несколько.",o:["Личностное развитие","Карьера","Отношения","Деньги и бизнес","Здоровье и энергия","Нумерология и эзотерика","Другое"],s:"Знакомство"},
-{k:"exp",t:"single",q:"Сколько лет ты практикуешь?",h:"Считай с первого платного клиента.",o:["Меньше года","1–3 года","3–7 лет","Больше 7 лет"],s:"Знакомство"},
-{k:"format",t:"single",q:"В каком формате ты работаешь чаще всего?",h:"Выбери основной.",o:["Индивидуально","Группы","Курсы и программы","Всё вместе"],s:"Знакомство"},
 {k:"clients",t:"single",q:"Сколько клиентов у тебя в месяц?",h:"Примерно, без точности.",o:["Пока ищу первых","1–5","6–15","16–40","40+"],s:"Знакомство"},
-{k:"source",t:"multi",q:"Откуда к тебе приходят клиенты?",h:"Выбери все рабочие источники.",o:["Рекомендации","Соцсети","Сообщество","Реклама","Вебинары и эфиры","Партнёры"],s:"Клиенты и каналы"},
-{k:"channels",t:"multi",q:"Где ты общаешься с клиентами?",h:"Выбери все, что используешь.",o:["Telegram","WhatsApp","Instagram","Zoom / Meet","Email","Личные встречи"],s:"Клиенты и каналы"},
-{k:"tools",t:"multi",q:"Чем ты ведёшь клиентов сейчас?",h:"Заявки, записи, заметки, оплаты.",o:["CRM","Excel / таблицы","Блокнот и ручка","Выбираю подходящее","Держу в памяти","Настроены боты"],s:"Клиенты и каналы"},
-{k:"admin",t:"single",q:"Сколько часов в неделю уходит на всё, кроме самих сессий?",h:"Переписки, запись, напоминания, контент, оплаты.",o:["До 5 часов","5–10 часов","10–20 часов","Больше 20"],s:"Рутина"},
+{k:"journey",t:"text",q:"Опиши путь клиента: от первого сообщения до повторной записи.",h:"Шаг за шагом, своими словами: где что происходит и кто что делает.",s:"Рабочий процесс"},
+{k:"tools",t:"multi",q:"Чем ты ведёшь клиентов сейчас?",h:"Заявки, записи, заметки, оплаты.",o:["CRM","Excel / таблицы","Блокнот и ручка","Выбираю подходящее","Держу в памяти","Настроены боты"],s:"Рабочий процесс"},
 {k:"manual",t:"text",q:"Что ты делаешь руками каждую неделю, и уже надоело?",h:"Напоминания, заметки после сессий, ответы на одни и те же вопросы...",s:"Рутина"},
 {k:"lost",t:"text",q:"Вспомни последний раз, когда потерял(а) клиента или заявку по дороге. Что случилось?",h:"Не ответил вовремя, не дошёл до оплаты, пропал после первой сессии.",s:"Рутина"},
+{k:"main",t:"single",q:"Если бы помощник забрал одну задачу, какая должна быть первой?",h:"Выбери одну, самую ценную.",o:["Запись и напоминания","Ответы на частые вопросы","Заметки и итоги после сессий","Посты и контент","Оплаты и счета","Первичный отбор заявок","Другое"],s:"Рутина"},
+{k:"exp",t:"single",q:"Сколько лет ты практикуешь?",h:"Считай с первого платного клиента.",o:["Меньше года","1–3 года","3–7 лет","Больше 7 лет"],s:"О практике"},
+{k:"source",t:"multi",q:"Откуда к тебе приходят клиенты?",h:"Выбери все рабочие источники.",o:["Рекомендации","Соцсети","Сообщество","Реклама","Вебинары и эфиры","Партнёры"],s:"О практике"},
+{k:"channels",t:"multi",q:"Где ты общаешься с клиентами?",h:"Выбери все, что используешь.",o:["Telegram","WhatsApp","Instagram","Zoom / Meet","Email","Личные встречи"],s:"О практике"},
+{k:"times",t:"text",q:"Назови 3 самые повторяющиеся рутинные задачи: как часто и сколько минут на каждую.",h:"Например: напоминания о записи, 15 раз в неделю по 2 минуты.",s:"Рутина"},
 {k:"faq",t:"text",q:"Какой вопрос клиенты задают тебе снова и снова?",h:"Тот, на который ты уже отвечаешь на автомате.",s:"Рутина"},
-{k:"block",t:"multi",q:"Что мешает тебе расти сейчас?",h:"Выбери главное.",o:["Нет времени","Мало заявок","Нет системы и порядка","Сложно продавать","Не хватает технических навыков","Нет команды"],s:"Рутина"},
-{k:"routine",t:"single",q:"Чувствуешь ли ты, что с ИИ можно избавиться от части рутины?",h:"Просто твоё ощущение, без анализа.",o:["Да, уверен(а)","Скорее да","Не знаю","Скорее нет","Нет"],s:"Мысли об ИИ"},
-{k:"ai",t:"single",q:"Как ты относишься к ИИ в работе?",h:"Честно, даже если скептически.",o:["Использую каждый день","Пробовал(а) пару раз","Интересно, но страшно","Не верю в это"],s:"Мысли об ИИ"},
-{k:"fear",t:"text",q:"Чего ты боишься, когда думаешь про бота или ИИ-помощника для клиентов?",h:"Ошибки, потеря личного тона, цена, что клиенты обидятся.",s:"Мысли об ИИ"},
-{k:"keep",t:"text",q:"Какую часть работы ты не отдашь никому, даже ИИ?",h:"То, что должно остаться только твоим.",s:"Мысли об ИИ"},
-{k:"guide",t:"single",q:"Согласился(ась) бы ты на проводника в мир ИИ?",h:"Человек, который покажет, настроит и будет рядом, пока ты не освоишься.",o:["Да, мне такой нужен","Да, если условия мягкие на старте","Хочу попробовать сам(а)","Нет, не нужен"],s:"Мысли об ИИ"},
-{k:"want",t:"multi",q:"Что бы ты хотел(а) иметь для своей практики?",h:"Выбери всё, что откликается.",o:["Сайт","Telegram-бот","Мобильное приложение","Личный кабинет клиента","Автоворонка","Платформа для курсов","База знаний"],s:"Мечты и деньги"},
-{k:"spend",t:"single",q:"Сколько в месяц ты тратишь на сервисы и помощников?",h:"Подписки, ассистент, инструменты, всё вместе.",o:["Ничего","До $50","$50–200","Больше $200"],s:"Мечты и деньги"},
-{k:"pay",t:"single",q:"Как тебе удобнее платить за такие инструменты?",h:"Выбери то, что ближе.",o:["Разово за проект","Подписка в месяц","Процент от результата","Пока не знаю"],s:"Мечты и деньги"},
-{k:"dream",t:"text",q:"Какой должна быть идеальная помощь, чтобы ты сказал(а) «беру»?",h:"Опиши свободно: что делает, как выглядит, сколько стоит.",s:"Мечты и деньги"},
-{k:"magic",t:"text",q:"Если бы одна задача волшебным образом исчезла из твоей недели, какая бы это была?",h:"Первое, что пришло в голову.",s:"Мечты и деньги"},
-{k:"contact",t:"line",q:"Хочешь обсудить это на 20-минутном созвоне? Оставь контакт.",h:"Telegram или email. Можно пропустить.",s:"Мечты и деньги"}
+{k:"block",t:"multi",max:2,q:"Что мешает тебе расти сейчас?",h:"Выбери главное, не больше двух.",o:["Нет времени","Мало заявок","Нет системы и порядка","Сложно продавать","Не хватает технических навыков","Нет команды"],s:"Рутина"},
+{k:"data",t:"multi",q:"Какие данные клиентов ты хранишь?",h:"От этого зависит, как безопасно строить помощника.",o:["Имена и контакты","Заметки по сессиям","Личные и чувствительные истории","Оплаты","Записи звонков и переписки","Ничего не храню системно"],s:"Данные и инструменты"},
+{k:"payments",t:"multi",q:"Через что ты принимаешь оплату?",h:"Выбери все варианты.",o:["Банковский перевод","PayPal","Stripe","BLIK / Przelewy24","Наличные","Через платформу или сайт","Другое"],s:"Данные и инструменты"},
+{k:"team",t:"single",q:"Кто работает с твоими клиентами и инструментами?",h:"Это влияет на роли и доступы.",o:["Только я","Есть ассистент","Небольшая команда"],s:"Данные и инструменты"},
+{k:"tried",t:"text",q:"Что ты уже пробовал(а) из сервисов, ботов или помощников и почему бросил(а)?",h:"Если ничего не пробовал(а), так и напиши.",s:"Опыт с ИИ и сервисами"},
+{k:"ai",t:"single",q:"Как ты используешь ИИ в работе сейчас?",h:"Честно, как есть.",o:["Каждый день","Иногда","Пробовал(а) пару раз","Не пользуюсь"],s:"Опыт с ИИ и сервисами"},
+{k:"fear",t:"text",q:"Что тебя останавливает или тревожит в идее ИИ-помощника для клиентов?",h:"Ошибки, потеря личного тона, цена, реакция клиентов.",s:"Опыт с ИИ и сервисами"},
+{k:"keep",t:"text",q:"Какую часть работы ты не отдашь никому, даже ИИ?",h:"То, что должно остаться только твоим.",s:"Опыт с ИИ и сервисами"},
+{k:"guide",t:"multi",q:"Какая помощь с внедрением ИИ тебе была бы нужна?",h:"Выбери все подходящее.",o:["Показать и объяснить","Настроить за меня","Быть на связи в первые недели","Обучить мою команду","Мне такая помощь не нужна"],s:"Опыт с ИИ и сервисами"},
+{k:"want",t:"multi",max:3,q:"Что из этого тебе нужнее всего?",h:"Выбери не больше трёх.",o:["Сайт","Telegram-бот","Мобильное приложение","Личный кабинет клиента","Автоворонка","Платформа для курсов","База знаний"],s:"Что нужно"},
+{k:"success",t:"multi",q:"По чему ты поймёшь, что помощник работает?",h:"Выбери главное.",o:["Больше времени на сессии","Больше записей","Меньше потерянных заявок","Меньше стресса","Больше дохода","Другое"],s:"Что нужно"},
+{k:"voice",t:"text",q:"Вставь пример того, как ты пишешь клиентам: кусочек поста или сообщения.",h:"Необязательно. Нужно, чтобы помощник говорил твоим голосом.",s:"Что нужно"},
+{k:"pay",t:"single",q:"Как тебе удобнее платить за такие инструменты?",h:"Выбери то, что ближе.",o:["Разово за проект","Подписка в месяц","Процент от результата","Пока не знаю"],s:"Деньги"},
+{k:"price",t:"fields",q:"Сколько в месяц стоил бы помощник, который забирает твою главную рутину?",h:"Четыре цены в $ или zł. Примерные, без точности.",f:["Так дёшево, что вызывает сомнения","Нормальная цена","Дорого, но подумаю","Слишком дорого, не куплю"],s:"Деньги"},
+{k:"contact",t:"line",q:"Хочешь обсудить это на 20-минутном созвоне? Оставь контакт.",h:"Telegram или email. Можно пропустить.",s:"Финиш"}
 ];
-var P={4:"Первые звёзды горят. Хорошее начало ✨",8:"Треть пути позади. Ты молодец 🌙",12:"Половина! Твои ответы уже очень ценны 💫",16:"Больше половины. Не сбавляй, ты в ударе 🚀",20:"Остался последний отрезок. Почти у цели 💛",23:"Финишная прямая, одна звезда до созвездия ⭐"};
-var i=0,A={},stage=document.getElementById("stage"),cn=document.getElementById("const");
+var P={4:"Первые звёзды горят. Хорошее начало ✨",8:"Основная часть позади, спасибо! 🌙",14:"Больше половины. Ты молодец 💫",19:"Осталось совсем немного 🚀",24:"Финишная прямая 💛",27:"Одна звезда до созвездия ⭐"};
+var CORE=9,mode=null,order=[],i=0,A={},F={},stage=document.getElementById("stage"),cn=document.getElementById("const");
+function setOrder(full){order=[];for(var n=0;n<CORE;n++)order.push(n);if(full)for(var m=CORE;m<Q.length-1;m++)order.push(m);order.push(Q.length-1)}
+setOrder(false);
+function cq(){return Q[order[i]]}
 var ns="http://www.w3.org/2000/svg";
 var sky=document.getElementById("sky");
 for(var s=0;s<36;s++){var d=document.createElement("i");d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.animationDelay=(Math.random()*4)+"s";sky.appendChild(d)}
@@ -141,59 +148,83 @@ function build(name){
  setTimeout(function(){cn.style.opacity=1},40);
 }
 function drawC(){
- var N=CS[cur].p.length,lit=i>=Q.length?N:Math.ceil(i*N/Q.length);
+ var N=CS[cur].p.length,done=i>=order.length?Q.length:order[i],lit=Math.ceil(done*N/Q.length);
  ci.forEach(function(c,k){c.setAttribute("class",k<lit?"on":(k==lit?"now":""));c.setAttribute("r",k<lit?5:4)});
  cl.forEach(function(x){x[0].setAttribute("class",x[1][0]<lit&&x[1][1]<lit?"l on":"l")});
 }
 build(cur);
-function val(){var q=Q[i];return A[q.k]}
 function render(){
- var q=Q[i];drawC();
- document.getElementById("cnt").textContent="Вопрос "+(i+1)+" из "+Q.length;
+ var q=cq();drawC();
+ document.getElementById("cnt").textContent="Вопрос "+(i+1)+" из "+order.length+(mode===null?" (основная часть)":"");
  document.getElementById("sec").textContent=q.s;
  var c=document.createElement("div");c.className="card";
  c.innerHTML="<h2></h2><p class=\"hint\"></p><div id=\"inp\"></div>";
  c.querySelector("h2").textContent=q.q;c.querySelector(".hint").textContent=q.h;
- var box=c.querySelector("#inp"),cur=A[q.k];
+ var box=c.querySelector("#inp"),cur0=A[q.k];
  if(q.t=="text"||q.t=="line"){
   var el=document.createElement(q.t=="text"?"textarea":"input");if(q.t=="line")el.type="text";
-  el.value=cur||"";el.placeholder=q.t=="text"?"Твой ответ...":"@username или email";
+  el.value=cur0||"";el.placeholder=q.t=="text"?"Твой ответ...":"@username или email";
   el.oninput=function(){A[q.k]=el.value};box.appendChild(el);setTimeout(function(){el.focus({preventScroll:true})},50);
+ }else if(q.t=="fields"){
+  var vals=F[q.k]||[],wr=document.createElement("div");
+  q.f.forEach(function(lb,n){
+   var l=document.createElement("label");l.style.cssText="display:block;margin-bottom:12px;font-size:15px;color:var(--mut)";l.textContent=lb;
+   var inp=document.createElement("input");inp.type="text";inp.inputMode="decimal";inp.placeholder="например, 30";inp.style.marginTop="4px";inp.value=vals[n]||"";
+   inp.oninput=function(){var arr=F[q.k]||[];arr[n]=inp.value;F[q.k]=arr;A[q.k]=q.f.map(function(x,m){return arr[m]?x+": "+arr[m]:""}).filter(Boolean).join("; ")};
+   l.appendChild(inp);wr.appendChild(l)});
+  box.appendChild(wr);
  }else{
   var w=document.createElement("div");w.className="chips";
   q.o.forEach(function(o){
    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o;
-   var on=function(){return q.t=="multi"?(A[q.k]||[]).indexOf(o)>-1:A[q.k]==o};
-   if(on())b.classList.add("sel");
+   var on=q.t=="multi"?(A[q.k]||[]).indexOf(o)>-1:A[q.k]==o;
+   if(on)b.classList.add("sel");
    b.onclick=function(){
-    if(q.t=="multi"){var a=A[q.k]||[];var x=a.indexOf(o);if(x>-1)a.splice(x,1);else a.push(o);A[q.k]=a;b.classList.toggle("sel")}
+    if(q.t=="multi"){var a=A[q.k]||[],x=a.indexOf(o);
+     if(x>-1){a.splice(x,1);b.classList.remove("sel")}
+     else if(!q.max||a.length<q.max){a.push(o);b.classList.add("sel")}
+     A[q.k]=a}
     else{A[q.k]=o;w.querySelectorAll(".chip").forEach(function(z){z.classList.remove("sel")});b.classList.add("sel");if(q.k=="star"){build(o);drawC()}}
    };w.appendChild(b)});
   box.appendChild(w);
  }
  var nav=document.createElement("div");nav.className="nav";
  nav.innerHTML="<button class=\"btn ghost\" type=\"button\" id=\"bk\"></button><button class=\"btn\" type=\"button\" id=\"nx\"></button>";
- nav.querySelector("#bk").textContent=i?"Назад":"";nav.querySelector("#bk").style.visibility=i?"visible":"hidden";
- nav.querySelector("#nx").textContent=i==Q.length-1?"Зажечь последнюю звезду":"Дальше";
+ nav.querySelector("#bk").textContent="Назад";nav.querySelector("#bk").style.visibility=i?"visible":"hidden";
+ nav.querySelector("#nx").textContent=i==order.length-1?"Зажечь последнюю звезду":"Дальше";
  nav.querySelector("#bk").onclick=function(){i--;render()};
  nav.querySelector("#nx").onclick=next;
  c.appendChild(nav);stage.innerHTML="";stage.appendChild(c);
 }
 function burst(){for(var n=0;n<18;n++){var s=document.createElement("span");s.className="spark";var a=Math.random()*6.28,r=60+Math.random()*130;s.style.setProperty("--x",Math.cos(a)*r+"px");s.style.setProperty("--y",Math.sin(a)*r+"px");document.body.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),1200)}}
 function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("show");burst();setTimeout(function(){e.classList.remove("show")},2600)}
-function next(){var done=i;i++;if(P[done])toast(P[done]);if(i>=Q.length){finish();return}render()}
+function next(){
+ var done=order[i];i++;
+ if(P[done])toast(P[done]);
+ if(mode===null&&i===CORE){gate();return}
+ if(i>=order.length){finish();return}
+ render();
+}
+function gate(){
+ drawC();
+ document.getElementById("cnt").textContent="Основная часть пройдена";document.getElementById("sec").textContent="9 из 10";
+ var c=document.createElement("div");c.className="card";
+ c.innerHTML="<h2>Основная часть готова, спасибо! 🌙</h2><p class=\"hint\">Дальше ещё "+(Q.length-1-CORE)+" вопросов, около 10 минут: они помогают подобрать помощника именно под тебя. Можно продолжить сейчас или закончить, тогда останется только оставить контакт.</p><div class=\"nav\"><button class=\"btn ghost\" type=\"button\" id=\"fin\">Закончить сейчас</button><button class=\"btn\" type=\"button\" id=\"go\">Продолжить</button></div>";
+ c.querySelector("#fin").onclick=function(){mode="short";i=CORE;render()};
+ c.querySelector("#go").onclick=function(){mode="full";setOrder(true);i=CORE;render()};
+ stage.innerHTML="";stage.appendChild(c);
+}
 function summary(){
- var out="Интервью для коуча\n";
+ var out="Интервью для коуча ("+(mode==="full"?"полная версия":"короткая версия")+")\n";
  Q.forEach(function(q){var v=A[q.k];if(v&&v.length)out+="\n"+q.q+"\n— "+(Array.isArray(v)?v.join(", "):v)+"\n"});
  return out}
 function finish(){
- i=Q.length;drawC();
- document.getElementById("cnt").textContent="Созвездие «"+cur+"» собрано";document.getElementById("sec").textContent=Q.length+" из "+Q.length;
+ i=order.length;drawC();
+ document.getElementById("cnt").textContent="Созвездие «"+cur+"» собрано";document.getElementById("sec").textContent=mode==="full"?"полная версия":"короткая версия";
  burst();setTimeout(burst,500);
  var c=document.createElement("div");c.className="card";
- c.innerHTML="<div id=\"pc\"></div><h2>Готово, созвездие собрано! 🌟</h2><p class=\"hint\" id=\"st\">Отправляю ответы...</p><div class=\"sum\" id=\"sm\"></div><div class=\"nav\"><button class=\"btn ghost\" type=\"button\" id=\"ed\">Исправить ответы</button><button class=\"btn\" type=\"button\" id=\"cp\">Скопировать ответы</button></div>";
+ c.innerHTML="<div id=\"pc\"></div><h2>Готово, созвездие собрано! 🌟</h2><p class=\"hint\" id=\"st\">Отправляю ответы...</p><div class=\"sum\" id=\"sm\"></div><div class=\"nav\"><span></span><button class=\"btn\" type=\"button\" id=\"cp\">Скопировать ответы</button></div>";
  c.querySelector("#sm").textContent=summary();
- c.querySelector("#ed").onclick=function(){i=0;render()};
  c.querySelector("#cp").onclick=function(){
   var t=summary(),b=this;
   var ok=function(){b.textContent="Скопировано ✓"};
@@ -212,7 +243,7 @@ function post(el){
  el.className="pc";
  el.innerHTML='<div class="shoot"></div>'+h+'<div class="pt"><small></small><p></p></div>';
  el.querySelector("small").textContent="Созвездие «"+cur+"»";
- el.querySelector("p").textContent=w;
+ el.querySelector("p").textContent="Спасибо тебе за время и честные ответы! "+w;
 }
 var ENDPOINT="https://script.google.com/macros/s/AKfycbwhFVkoBW1agpLjZV7CfuZPrQOfP86aoZEWa-DXFJsn1jthQHZ6k0SscwwXpA4BnfhA/exec",sent=false;
 function send(el){
